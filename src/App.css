@@ -433,7 +433,7 @@ button {
   }
 
   .sidebar-bottom {
-    display: none;
+    display: block;
   }
 
   .main-content {
@@ -1521,19 +1521,21 @@ button {
 /* MOBILE NAVIGATION */
 
 @media (max-width: 768px) {
-  
-
   .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: min (250px, 85vw);
-    z-index: 1050;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    overflow-y: auto;
-  }
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: min(250px, 85vw);
+  box-sizing: border-box;
+  z-index: 1050;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling:touch;
+}
 
   .sidebar.mobile-open {
     transform: translateX(0);
@@ -1584,6 +1586,7 @@ button {
   .sidebar-bottom {
     display: block;
     margin-top: auto;
+    flex-shrink: 0;
   }
 
   .main-content {
